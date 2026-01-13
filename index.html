@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hardware y Software - Mapa Mental</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #0a0e17;
+            --secondary-color: #1a1f2e;
+            --accent-blue: #00eeff;
+            --accent-purple: #9d00ff;
+            --accent-green: #00ff9d;
+            --text-color: #f0f8ff;
+            --card-bg: rgba(10, 14, 23, 0.8);
+        }
+
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animaciones de fondo tecnológico */
+        .background-tech {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .circuit-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+            opacity: 0.1;
+        }
+
+        .pulse-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-purple);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--accent-purple);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Encabezado */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(157, 0, 255, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-blue), var(--accent-purple), transparent);
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0b4d4;
+            margin-top: 10px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        /* Nodo central */
+        .central-node {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 40px auto 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .center-circle {
+            width: 200px;
+            height: 200px;
+            background-color: var(--card-bg);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 40px var(--accent-blue);
+            border: 3px solid var(--accent-blue);
+            animation: rotate-center 20s linear infinite;
+        }
+
+        @keyframes rotate-center {
+            0% { box-shadow: 0 0 40px var(--accent-blue); }
+            25% { box-shadow: 0 0 40px var(--accent-purple); }
+            50% { box-shadow: 0 0 40px var(--accent-green); }
+            75% { box-shadow: 0 0 40px var(--accent-purple); }
+            100% { box-shadow: 0 0 40px var(--accent-blue); }
+        }
+
+        .center-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-align: center;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            padding: 0 15px;
+        }
+
+        /* Contenedor de ramas */
+        .branches-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .branch {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            padding: 20px;
+        }
+
+        .branch-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hardware-title {
+            background: linear-gradient(90deg, rgba(0, 238, 255, 0.1), rgba(0, 238, 255, 0.05));
+            color: var(--accent-blue);
+            border-left: 5px solid var(--accent-blue);
+            box-shadow: 0 0 20px rgba(0, 238, 255, 0.2);
+        }
+
+        .software-title {
+            background: linear-gradient(90deg, rgba(157, 0, 255, 0.1), rgba(157, 0, 255, 0.05));
+            color: var(--accent-purple);
+            border-left: 5px solid var(--accent-purple);
+            box-shadow: 0 0 20px rgba(157, 0, 255, 0.2);
+        }
+
+        /* Nodos de rama */
+        .node-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .node {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hardware-node {
+            border-top: 3px solid var(--accent-blue);
+        }
+
+        .software-node {
+            border-top: 3px solid var(--accent-purple);
+        }
+
+        .node:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 238, 255, 0.3);
+        }
+
+        .software-node:hover {
+            box-shadow: 0 10px 25px rgba(157, 0, 255, 0.3);
+        }
+
+        .node-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .hardware-node .node-icon {
+            color: var(--accent-blue);
+        }
+
+        .software-node .node-icon {
+            color: var(--accent-purple);
+        }
+
+        .node-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .node-desc {
+            color: #a0b4d4;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        /* Líneas de conexión */
+        .connector {
+            position: absolute;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            height: 3px;
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        .connector-hardware {
+            top: 50%;
+            left: calc(50% + 100px);
+            width: calc(50% - 200px);
+            transform: translateY(-50%);
+        }
+
+        .connector-software {
+            top: 50%;
+            right: calc(50% + 100px);
+            width: calc(50% - 200px);
+            transform: translateY(-50%);
+        }
+
+        /* Efectos fosforescentes */
+        .glow-effect {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle at center, transparent 30%, rgba(0, 238, 255, 0.05) 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--accent-green);
+            filter: blur(5px);
+            opacity: 0.6;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, 50px) rotate(90deg); }
+            50% { transform: translate(50px, 100px) rotate(180deg); }
+            75% { transform: translate(-50px, 50px) rotate(270deg); }
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            color: #a0b4d4;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .tech-footer {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .branches-container {
+                flex-direction: column;
+            }
+            
+            .connector {
+                display: none;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .center-circle {
+                width: 180px;
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .node-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .branch-title {
+                font-size: 1.8rem;
+            }
+            
+            .central-node {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .center-circle {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo tecnológico animado -->
+    <div class="background-tech" id="background-tech"></div>
+    <div class="glow-effect"></div>
+
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-brain"></i> MAPA MENTAL TECNOLÓGICO</h1>
+            <p class="subtitle">Una representación visual interactiva de los componentes fundamentales del hardware y software en sistemas informáticos. Explora los elementos haciendo hover sobre las tarjetas.</p>
+        </header>
+
+        <!-- Nodo central -->
+        <div class="central-node">
+            <div class="center-circle">
+                <div class="center-title">HARDWARE<br>&<br>SOFTWARE</div>
+            </div>
+            <!-- Líneas de conexión -->
+            <div class="connector connector-hardware"></div>
+            <div class="connector connector-software"></div>
+        </div>
+
+        <!-- Ramas del mapa mental -->
+        <div class="branches-container">
+            <!-- Rama Hardware -->
+            <div class="branch">
+                <h2 class="branch-title hardware-title"><i class="fas fa-microchip"></i> HARDWARE</h2>
+                <div class="node-container">
+                    <div class="node hardware-node">
+                        <div class="node-icon"><i class="fas fa-keyboard"></i></div>
+                        <h3 class="node-title">Teclado</h3>
+                        <p class="node-desc">Dispositivo de entrada que permite introducir texto y comandos mediante pulsación de teclas.</p>
+                    </div>
+                    
+                    <div class="node hardware-node">
+                        <div class="node-icon"><i class="fas fa-mouse"></i></div>
+                        <h3 class="node-title">Mouse</h3>
+                        <p class="node-desc">Dispositivo apuntador que detecta movimiento en dos dimensiones para controlar un cursor.</p>
+                    </div>
+                    
+                    <div class="node hardware-node">
+                        <div class="node-icon"><i class="fas fa-desktop"></i></div>
+                        <h3 class="node-title">Pantalla/Monitor</h3>
+                        <p class="node-desc">Dispositivo de salida que muestra información visual generada por la computadora.</p>
+                    </div>
+                    
+                    <div class="node hardware-node">
+                        <div class="node-icon"><i class="fas fa-server"></i></div>
+                        <h3 class="node-title">CPU (Unidad Central de Proceso)</h3>
+                        <p class="node-desc">Cerebro de la computadora que ejecuta instrucciones de programas y procesa datos.</p>
+                    </div>
+                    
+                    <div class="node hardware-node">
+                        <div class="node-icon"><i class="fas fa-hdd"></i></div>
+                        <h3 class="node-title">SSD (Disco de Estado Sólido)</h3>
+                        <p class="node-desc">Dispositivo de almacenamiento que utiliza memoria flash, más rápido que los discos duros tradicionales.</p>
+                    </div>
+                    
+                    <div class="node hardware-node">
+                        <div class="node-icon"><i class="fas fa-memory"></i></div>
+                        <h3 class="node-title">Memoria RAM</h3>
+                        <p class="node-desc">Memoria de acceso aleatorio que almacena temporalmente datos para rápido acceso por la CPU.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rama Software -->
+            <div class="branch">
+                <h2 class="branch-title software-title"><i class="fas fa-code"></i> SOFTWARE</h2>
+                <div class="node-container">
+                    <div class="node software-node">
+                        <div class="node-icon"><i class="fas fa-cogs"></i></div>
+                        <h3 class="node-title">Drivers (Controladores)</h3>
+                        <p class="node-desc">Software que permite al sistema operativo comunicarse con dispositivos de hardware específicos.</p>
+                    </div>
+                    
+                    <div class="node software-node">
+                        <div class="node-icon"><i class="fas fa-microchip"></i></div>
+                        <h3 class="node-title">BIOS/UEFI</h3>
+                        <p class="node-desc">Software de bajo nivel que inicializa el hardware durante el arranque y proporciona servicios al sistema operativo.</p>
+                    </div>
+                    
+                    <div class="node software-node">
+                        <div class="node-icon"><i class="fas fa-laptop-code"></i></div>
+                        <h3 class="node-title">Sistemas Operativos</h3>
+                        <p class="node-desc">Software principal que gestiona recursos de hardware y proporciona servicios para programas de aplicación.</p>
+                    </div>
+                    
+                    <div class="node software-node">
+                        <div class="node-icon"><i class="fas fa-window-restore"></i></div>
+                        <h3 class="node-title">Aplicaciones</h3>
+                        <p class="node-desc">Programas diseñados para realizar tareas específicas para el usuario (navegadores, editores, juegos).</p>
+                    </div>
+                    
+                    <div class="node software-node">
+                        <div class="node-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3 class="node-title">Software de Seguridad</h3>
+                        <p class="node-desc">Programas que protegen sistemas contra amenazas como virus, malware y accesos no autorizados.</p>
+                    </div>
+                    
+                    <div class="node software-node">
+                        <div class="node-icon"><i class="fas fa-tools"></i></div>
+                        <h3 class="node-title">Utilidades</h3>
+                        <p class="node-desc">Software diseñado para ayudar a analizar, configurar, optimizar o mantener el sistema.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p class="tech-footer">Mapa Mental Interactivo | Hardware y Software | Tecnología Informática</p>
+            <p class="tech-footer">Efectos visuales con CSS puro | Diseño responsivo | Animaciones tecnológicas</p>
+        </footer>
+    </div>
+
+    <script>
+        // Crear elementos de fondo tecnológico dinámicamente
+        document.addEventListener('DOMContentLoaded', function() {
+            const backgroundTech = document.getElementById('background-tech');
+            
+            // Crear líneas de circuito
+            for (let i = 0; i < 20; i++) {
+                const line = document.createElement('div');
+                line.className = 'circuit-line';
+                
+                // Posición aleatoria
+                const top = Math.random() * 100;
+                const left = Math.random() * 100;
+                const width = 50 + Math.random() * 200;
+                const height = 1 + Math.random() * 3;
+                const rotation = Math.random() * 360;
+                
+                line.style.top = `${top}%`;
+                line.style.left = `${left}%`;
+                line.style.width = `${width}px`;
+                line.style.height = `${height}px`;
+                line.style.transform = `rotate(${rotation}deg)`;
+                
+                // Animación
+                line.style.animation = `pulse ${3 + Math.random() * 4}s infinite alternate`;
+                
+                backgroundTech.appendChild(line);
+            }
+            
+            // Crear puntos parpadeantes
+            for (let i = 0; i < 30; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'pulse-dot';
+                
+                // Posición aleatoria
+                const top = Math.random() * 100;
+                const left = Math.random() * 100;
+                
+                dot.style.top = `${top}%`;
+                dot.style.left = `${left}%`;
+                
+                // Tamaño aleatorio
+                const size = 4 + Math.random() * 8;
+                dot.style.width = `${size}px`;
+                dot.style.height = `${size}px`;
+                
+                // Retraso de animación aleatorio
+                dot.style.animationDelay = `${Math.random() * 2}s`;
+                
+                // Color aleatorio entre azul, morado y verde
+                const colors = ['#00eeff', '#9d00ff', '#00ff9d'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                dot.style.backgroundColor = color;
+                dot.style.boxShadow = `0 0 15px ${color}`;
+                
+                backgroundTech.appendChild(dot);
+            }
+            
+            // Crear elementos flotantes
+            for (let i = 0; i < 15; i++) {
+                const floatEl = document.createElement('div');
+                floatEl.className = 'floating-element';
+                
+                // Posición aleatoria
+                const top = Math.random() * 100;
+                const left = Math.random() * 100;
+                
+                floatEl.style.top = `${top}%`;
+                floatEl.style.left = `${left}%`;
+                
+                // Tamaño aleatorio
+                const size = 10 + Math.random() * 30;
+                floatEl.style.width = `${size}px`;
+                floatEl.style.height = `${size}px`;
+                
+                // Color aleatorio
+                const colors = ['#00eeff', '#9d00ff', '#00ff9d'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                floatEl.style.backgroundColor = color;
+                
+                // Retraso y duración de animación aleatoria
+                floatEl.style.animationDelay = `${Math.random() * 5}s`;
+                floatEl.style.animationDuration = `${10 + Math.random() * 20}s`;
+                
+                document.body.appendChild(floatEl);
+            }
+            
+            // Efecto de interacción al pasar el cursor sobre los nodos
+            const nodes = document.querySelectorAll('.node');
+            nodes.forEach(node => {
+                node.addEventListener('mouseenter', function() {
+                    // Resaltar el nodo activo
+                    this.style.zIndex = '10';
+                    
+                    // Crear efecto de partículas
+                    if (this.querySelector('.particles')) return;
+                    
+                    const particles = document.createElement('div');
+                    particles.className = 'particles';
+                    particles.style.position = 'absolute';
+                    particles.style.top = '0';
+                    particles.style.left = '0';
+                    particles.style.width = '100%';
+                    particles.style.height = '100%';
+                    particles.style.zIndex = '-1';
+                    particles.style.borderRadius = '10px';
+                    particles.style.overflow = 'hidden';
+                    
+                    // Determinar color según el tipo de nodo
+                    const isHardware = this.classList.contains('hardware-node');
+                    const color = isHardware ? '#00eeff' : '#9d00ff';
+                    
+                    // Crear partículas dentro del nodo
+                    for (let i = 0; i < 8; i++) {
+                        const particle = document.createElement('div');
+                        particle.style.position = 'absolute';
+                        particle.style.width = '4px';
+                        particle.style.height = '4px';
+                        particle.style.backgroundColor = color;
+                        particle.style.borderRadius = '50%';
+                        particle.style.boxShadow = `0 0 8px ${color}`;
+                        
+                        // Posición inicial aleatoria
+                        const startX = Math.random() * 100;
+                        const startY = Math.random() * 100;
+                        
+                        particle.style.left = `${startX}%`;
+                        particle.style.top = `${startY}%`;
+                        
+                        // Animación
+                        particle.style.animation = `float ${2 + Math.random() * 3}s infinite linear`;
+                        
+                        particles.appendChild(particle);
+                    }
+                    
+                    this.appendChild(particles);
+                });
+                
+                node.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '';
+                });
+            });
+            
+            // Agregar animación de parpadeo al título central
+            const centerCircle = document.querySelector('.center-circle');
+            setInterval(() => {
+                centerCircle.style.boxShadow = `
+                    0 0 30px var(--accent-blue),
+                    0 0 60px var(--accent-purple),
+                    0 0 90px var(--accent-green)
+                `;
+                
+                setTimeout(() => {
+                    centerCircle.style.boxShadow = '0 0 40px var(--accent-blue)';
+                }, 300);
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
